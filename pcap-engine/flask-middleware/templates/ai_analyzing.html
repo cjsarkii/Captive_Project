@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>AI 보안 분석 중</title>
+    <style>
+        body { 
+            background-color: #f4f7f9; 
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; 
+            display: flex; justify-content: center; align-items: center; 
+            height: 100vh; margin: 0; 
+        }
+        .container { 
+            background: white; padding: 50px 40px; 
+            border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
+            text-align: center; max-width: 450px; width: 90%; 
+        }
+        /* 귀여운 로봇 애니메이션 */
+        .robot { 
+            font-size: 65px; margin-bottom: 20px; 
+            display: inline-block;
+            animation: float 2s ease-in-out infinite; 
+        }
+        @keyframes float { 
+            0% { transform: translateY(0px) rotate(0deg); } 
+            50% { transform: translateY(-15px) rotate(5deg); } 
+            100% { transform: translateY(0px) rotate(0deg); } 
+        }
+        .status-text { 
+            color: #2c3e50; font-size: 22px; font-weight: bold; margin-bottom: 12px; 
+        }
+        .sub-text { 
+            color: #7f8c8d; font-size: 15px; margin-bottom: 25px; line-height: 1.6; word-break: keep-all; 
+        }
+        .target { 
+            background: #ecf0f1; padding: 12px; border-radius: 8px; font-size: 13px; color: #34495e; font-weight: bold; word-break: break-all; 
+        }
+        /* 로딩 스피너 */
+        .loader { 
+            border: 4px solid #f3f3f3; border-top: 4px solid #3498db; 
+            border-radius: 50%; width: 30px; height: 30px; 
+            animation: spin 1s linear infinite; margin: 0 auto 20px auto; 
+        }
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="robot">🤖🔎</div>
+        <div class="loader" id="spinner"></div>
+        <div class="status-text" id="status-msg">AI가 도메인을 분석 중입니다...</div>
+        <p class="sub-text">사내망 보안을 위해 미분류 웹사이트의 안전성을<br>실시간으로 검사하고 있습니다.</p>
+        <div class="target">대상 URL: {{ return_url }}</div>
+    </div>
+
+    <script>
+        const targetUrl = "{{ return_url }}";
+        let urlObj;
+        
+        try {
+            // URL 파싱을 위해 http가 없으면 붙여줌
+            urlObj = new URL(targetUrl.startsWith('http') ? targetUrl : 'http://' + targetUrl);
+        } catch(e) {
+            window.location.replace(targetUrl);
+        }
+        
+        // C 엔진의 해시테이블과 동일한 조건 검색을 위해 "www." 제거
+        const domain = urlObj.hostname.replace(/^www\./, '');
+
+        // 1초(1000ms)마다 백엔드에 분석 상태를 물어봄
+        const checkInterval = setInterval(() => {
+            fetch(`/api/check_status?domain=${domain}`)
+                .then(res => res.json())
+                .then(data => {
+                    // 사용자님 논리대로, 의심(DOUBT)이든 확정(DETERMINED)이든 분석이 끝났다면!
+                    if (data.action === "DETERMINED" || data.action === "DOUBT") {
+                        clearInterval(checkInterval); // 질문 반복 중단
+                        
+                        document.getElementById('status-msg').innerText = "분석 완료! 이동 중...";
+                        document.getElementById('status-msg').style.color = "#27ae60";
+                        document.getElementById('spinner').style.display = "none";
+                        
+                        // 다시 원래 접속하려던 URL로 이동 시도!
+                        // 길목을 지키고 있는 C 엔진이 알아서 차단/통과/의심 페이지로 납치(리다이렉트)해 줍니다.
+                        setTimeout(() => {
+                            window.location.replace(urlObj.href);
+                        }, 2000);
+                    }
+                })
+                .catch(err => console.error("상태 확인 실패", err));
+        }, 2000);
+    </script>
+</body>
+</html>

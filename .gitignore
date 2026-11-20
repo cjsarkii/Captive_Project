@@ -1,0 +1,25 @@
+# Secrets & Env
+.env
+*.pem
+*.key
+
+# C Build Artifacts
+*.o
+*.out
+*.exe
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node / React
+node_modules/
+dist/
+build/
+
+# Logs & Packet Captures
+*.log
+*.pcap
+*.pcapng

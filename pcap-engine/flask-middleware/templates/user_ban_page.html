@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네트워크 접근 제한 안내</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .card {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            border-top: 4px solid #6b7280; /* 부드러운 회색/네이비 톤으로 안정감 부여 */
+        }
+        .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        h2 {
+            color: #1f2937;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        /* Flask에서 넘겨준 사유를 보여주는 박스 */
+        .message-box {
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 16px;
+            border-radius: 8px;
+            color: #4b5563;
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+        .description {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 32px;
+            word-break: keep-all;
+        }
+        .description strong {
+            color: #374151;
+        }
+        .btn {
+            background-color: #3b82f6; /* 편안한 파란색 버튼 */
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: inline-block;
+            transition: background-color 0.2s;
+            font-size: 15px;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">🔒</div>
+        <h2>접근 제한 안내</h2>
+        
+        <div class="message-box">
+            <!-- 백엔드에서 넘겨준 밴 사유가 여기에 출력됩니다 -->
+            {{ message|default("관리자에 의해 네트워크 접근이 제한된 계정입니다.") }}
+        </div>
+        
+        <p class="description">
+            사내 보안 정책 위반 또는 계정 보호 조치로 인해 현재 사내망(네트워크) 이용이 일시적으로 정지되었습니다.<br><br>
+            자세한 사유 확인 및 권한 복구를 원하시면 <strong>IT 보안팀 또는 담당 관리자</strong>에게 문의해 주시기 바랍니다.
+        </p>
+        
+        <a href="/" class="btn">인증 첫 화면으로 돌아가기</a>
+    </div>
+</body>
+</html>

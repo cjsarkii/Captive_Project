@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>접속 대기 중 - AI 정책 판단 대기</title>
+    <style>
+        :root {
+            --primary-color: #f59e0b; /* 따뜻한 오렌지/옐로우 톤 */
+            --bg-color: #fef3c7;
+            --text-main: #374151;
+            --text-sub: #6b7280;
+            --box-bg: #fffbeb;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--text-main);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.2);
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+        }
+
+        /* 🤖 귀여운 로봇 애니메이션 */
+        .robot-svg {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px auto;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .eye {
+            animation: blink 4s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes blink {
+            0%, 95%, 98% { transform: scaleY(1); }
+            96%, 99% { transform: scaleY(0.1); }
+        }
+
+        .glass {
+            animation: search 4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        @keyframes search {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-5px) rotate(-10deg); }
+            75% { transform: translateX(5px) rotate(10deg); }
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .desc {
+            font-size: 15px;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .desc strong {
+            color: var(--primary-color);
+        }
+
+        .info-box {
+            background-color: var(--box-bg);
+            border: 1px dashed #fcd34d;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .info-value {
+            color: var(--text-main);
+            word-break: break-all;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .footer-note {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+        
+        /* 로딩 점 애니메이션 */
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- SVG 돋보기 로봇 캐릭터 -->
+    <svg class="robot-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- 배경 반짝임 -->
+        <circle cx="100" cy="100" r="80" fill="#fef3c7" />
+        <!-- 몸통 -->
+        <rect x="70" y="100" width="60" height="50" rx="10" fill="#f59e0b" />
+        <!-- 머리 -->
+        <rect x="60" y="40" width="80" height="60" rx="15" fill="#fbbf24" />
+        <!-- 귀 -->
+        <path d="M50 60 L60 60 L60 80 L50 80 Z" fill="#d97706" />
+        <path d="M140 60 L150 60 L150 80 L140 80 Z" fill="#d97706" />
+        <!-- 눈 -->
+        <circle class="eye" cx="85" cy="70" r="6" fill="#1f2937" />
+        <circle class="eye" cx="115" cy="70" r="6" fill="#1f2937" />
+        <!-- 입 (일자 대기중) -->
+        <rect x="90" y="85" width="20" height="3" rx="1" fill="#1f2937" />
+        <!-- 돋보기 팔 -->
+        <g class="glass">
+            <rect x="130" y="110" width="30" height="6" rx="3" fill="#d97706" transform="rotate(45 130 110)" />
+            <circle cx="160" cy="140" r="15" fill="none" stroke="#374151" stroke-width="4" />
+            <circle cx="160" cy="140" r="11" fill="#60a5fa" opacity="0.3" />
+        </g>
+    </svg>
+
+    <h1>보안 정책 결정 대기 중<span class="loading-dots"></span></h1>
+    <p class="desc">
+        AI 보안 엔진이 해당 웹사이트를 <strong>의심(Doubt)</strong> 등급으로 분류했습니다.<br>
+        관리자가 안전 여부를 최종 승인할 때까지<br>접속이 임시 보류됩니다.
+    </p>
+
+    <div class="info-box">
+        <div class="info-item">
+            <span class="info-label">접속 시도 URL</span>
+            <span class="info-value">{{ target_url }}</span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">사용자 IP</span>
+            <span class="info-value">{{ client_ip }}</span>
+        </div>
+    </div>
+
+    <p class="footer-note">승인이 완료되면 자동으로 접속이 가능해집니다.</p>
+</div>
+
+</body>
+</html>
