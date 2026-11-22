@@ -174,10 +174,10 @@ mysql -u <DB_USER> -p internal_db < db/schema.sql
 
 ```bash
 cd pcap-engine/c-engine
-make clean && make
+make clean && make run
 ```
 
-* 환경에 따라 수신/송신 NIC 이름(`eno2`, `eno4`) 및 내부 통신 IP는 `include/common.h` 설정을 확인한 뒤 빌드합니다.
+* 환경에 따라 수신/송신 NIC 이름(`eno2`, `eno4`) 및 내부 통신 IP는 `include/main.c` 설정을 확인한 뒤 빌드합니다.
 
 ### 5-4. 계층별 프로세스 구동
 
@@ -197,7 +197,7 @@ make clean && make
 ## 6. 테스트 및 검증 방법
 
 ### 6-1. 멀티스레드 부하 테스트
-`tests/realsite_injectPacket.py`를 사용해 사내 테스트 단말(`192.168.2.0/24` 대역)에서 50개 동시 스레드로 대량 요청을 발생시켜 라우팅(`/blocked`, `/analyzing`, `/doubt`, 정상 통과, RST)과 DB 적재 정합성을 검증할 수 있습니다.
+`stressTest/realsite_injectPacket.py`를 사용해 사내 테스트 단말(`192.168.2.0/24` 대역)에서 50개 동시 스레드로 대량 요청을 발생시켜 라우팅(`/blocked`, `/analyzing`, `/doubt`, 정상 통과, RST)과 DB 적재 정합성을 검증할 수 있습니다.
 
 * **지원 테스트 모드:**
   * `GENERATE`: 전체 도메인 풀(약 9.5만 건)에서 표본을 신규 추출해 부하 요청 실행
